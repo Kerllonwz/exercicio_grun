@@ -1,0 +1,30 @@
+// ===========================
+// COMPONENTES
+// ===========================
+
+@import 'variables.less';
+@import 'mixins.less';
+
+.btn {
+    .btn-style();
+}
+
+.btn-primary {
+    .btn-style(@primary-color, @white);
+}
+
+.btn-secondary {
+    .btn-style(@secondary-color, @white);
+}
+
+.btn-outline {
+    .btn-style();
+    background-color: transparent;
+    border: 2px solid @primary-color;
+    color: @primary-color;
+    
+    &:hover {
+        background-color: @primary-color;
+        color: @white;
+    }
+}

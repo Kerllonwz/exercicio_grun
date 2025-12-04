@@ -1,0 +1,54 @@
+// ===========================
+// HEADER
+// ===========================
+
+@import 'variables.less';
+@import 'mixins.less';
+
+header {
+    background-color: @white;
+    .box-shadow-1();
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header .container {
+    .flex-between();
+    padding: @base-spacing @base-spacing;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: @font-weight-bold;
+    color: @primary-color;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2 * @base-spacing;
+}
+
+.nav-links a {
+    color: @text-color;
+    .transition();
+}
+
+.nav-links a:hover {
+    color: @primary-color;
+    text-decoration: none;
+}
+
+@media (max-width: @tablet) {
+    .nav-links {
+        flex-direction: column;
+        gap: @base-spacing;
+    }
+}
+
+@media (max-width: @mobile) {
+    header .container {
+        flex-direction: column;
+        gap: @base-spacing;
+    }
+}

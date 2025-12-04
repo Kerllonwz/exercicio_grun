@@ -1,0 +1,31 @@
+// ===========================
+// LAYOUT
+// ===========================
+
+@import 'variables.less';
+
+.container {
+    max-width: @container-width;
+    margin: 0 auto;
+    padding: 0 @base-spacing;
+}
+
+main {
+    min-height: calc(100vh - 200px);
+}
+
+section {
+    padding: 4 * @base-spacing 0;
+}
+
+section h2 {
+    text-align: center;
+    color: @primary-color;
+    margin-bottom: 3 * @base-spacing;
+}
+
+section p {
+    text-align: center;
+    color: #666;
+    margin-bottom: 2 * @base-spacing;
+}

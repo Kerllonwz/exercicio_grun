@@ -1,0 +1,88 @@
+// ===========================
+// MIXINS LESS
+// ===========================
+
+@import 'variables.less';
+
+// Flexbox Centering
+.flex-center() {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+// Flexbox Between
+.flex-between() {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+// Box Shadow Levels
+.box-shadow-1() {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.box-shadow-2() {
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.box-shadow-3() {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.box-shadow(@level: 1) when (@level = 1) {
+    .box-shadow-1();
+}
+
+.box-shadow(@level) when (@level = 2) {
+    .box-shadow-2();
+}
+
+.box-shadow(@level) when (@level = 3) {
+    .box-shadow-3();
+}
+
+// Hover Lift Effect
+.hover-lift() {
+    transition: all @transition-duration ease;
+    
+    &:hover {
+        transform: translateY(-4px);
+        .box-shadow(2);
+    }
+}
+
+// Transition
+.transition() {
+    transition: all @transition-duration ease;
+}
+
+// Gradient Background
+.gradient(@color1, @color2) {
+    background: linear-gradient(135deg, @color1 0%, @color2 100%);
+}
+
+// Button Style
+.btn-style(@bg-color: @primary-color, @text-color: @white) {
+    display: inline-block;
+    padding: 12px 32px;
+    background-color: @bg-color;
+    color: @text-color;
+    border: none;
+    border-radius: @border-radius;
+    cursor: pointer;
+    .transition();
+    text-decoration: none;
+    font-weight: @font-weight-bold;
+    
+    &:hover {
+        background-color: darken(@bg-color, 10%);
+        transform: translateY(-2px);
+    }
+    
+    &:active {
+        background-color: darken(@bg-color, 15%);
+        transform: translateY(0);
+    }
+}
